@@ -1,0 +1,12 @@
+# s_leak (D-027, D-030): ViT-S on the CHAMMI-75 small subset AS PUBLISHED (overlap and duplicates kept).
+# Reproduction of the authors' small-subset run (models/dinov1/execute.sh, 2nd command:
+# 8 GPUs x 256, lr 5e-5, guided crops, main_dino defaults = 100 epochs) and the leak arm of the
+# matched comparison. NEVER released or uploaded (project rule 4).
+# Differences from the authors' command: 7 GPUs x 292 = 2,044 (authors 2,048; LR scaled by the
+# actual global batch), bf16, k = 4 samples per decoded file (owner, 2026-11-10), our G-bug fix
+# and random-crop fallback (D-026). GPU 7 stays free for evaluation.
+plan: s_leak
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+resume: true

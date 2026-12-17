@@ -1,0 +1,9 @@
+# s_leak_s1 (D-042, owner 2026-11-14): leak arm, second seed. Identical to s_leak (plan s_leak = small subset AS
+# PUBLISHED, overlap kept) except the seed. The second and last overlap-containing run (project rule 4 as amended
+# by D-042). NEVER released or uploaded. 7 x 292 = 2,044, bf16, k = 4, 3 loader workers, 100 epochs.
+plan: s_leak
+seed: 1
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+resume: true

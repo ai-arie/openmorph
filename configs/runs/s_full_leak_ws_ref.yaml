@@ -1,0 +1,15 @@
+# D-078 test A (diagnostic, never released; leak data, project rule 4 as amended by D-078). Trained by
+# openmorph.ref_ws (NOT openmorph.train): the authors' own loader + trainer (repo b84a4ec, venvs/openmorph_eval) on
+# plan s_fullbg_leak (= s_full_leak with guidance entry 0 kept, their raw centroid lists), warm-started from the
+# released MorphEm weights at it 156,800 of the 224,000-it schedule, 7 x 512, 5,000 it, as s_full_leak_ws_morphem
+# (D-064, our loader + trainer: WTC 61.72 -> 54.11 at +5k). The keys below are read by scripts/eval_ws_chammi.sh.
+# Reading rule (D-078): WTC at it 161,800 >= 58.0 (drop <= ~3.7 vs D-064's 7.6) -> our data path is part of the gap;
+# <= 56.0 -> their pipeline on the public data pulls MorphEm down just as ours does (not a loader difference).
+plan: s_fullbg_leak
+ws_start_it: 313600
+max_steps: 323600
+keep_every_iters: 2000
+# 12-10 relaunch (D-078 addendum): 7 x 512 ran out of memory in the repo's DINOLoss (77 GB, 12-10 11:16, twice).
+# Now the repo's own execute.sh batch, 7 x 256 = 1,792: schedule 8,029,583 // 1,792 = 4,480 it/epoch, start at
+# 70 x 4,480 = 313,600, 10,000 it (= the samples of D-064's 5,000 at 3,584), kept every 2,000 (= D-064's 1,000),
+# lr scaled by the repo's batch/256 rule, centre warm-up 200, lr ramp 1,000. Reading at it 323,600 (= D-064 +5k).

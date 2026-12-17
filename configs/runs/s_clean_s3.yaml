@@ -1,0 +1,10 @@
+# s_clean_s3 (D-058; owner go 2026-11-25): fresh third seed of s_clean, everything else identical (plan s_clean,
+# MorphEm's recipe, 100 epochs, 7 x 512, k = 4, bf16; data_seed = seed by default). Replaces s_clean_s2, which
+# collapsed three times near it 76-80k (D-053, D-055, D-058). With s_clean and s_clean_s1: seed spread of the release
+# model. Never mixed into s_clean's checkpoints; s_clean (seed 0) stays the model to release.
+plan: s_clean
+seed: 3
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+resume: true

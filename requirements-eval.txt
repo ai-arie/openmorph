@@ -1,0 +1,16 @@
+# Evaluation (Python 3.11): the CHAMMI-75 benchmark scripts' pins for torch / torchvision
+torch==2.4.1
+torchvision==0.19.1
+numpy==2.3.2
+pandas==2.2.3
+pyarrow==22.0.0
+opencv-python-headless==4.11.0.86
+safetensors==0.8.0
+scikit-learn==1.8.0
+scipy==1.16.3
+polars==1.33.1
+copairs==0.5.1
+tifffile==2025.5.10
+tqdm==4.70.1
+pyyaml==6.0.3
+pytest==9.2.0

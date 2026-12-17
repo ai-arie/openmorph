@@ -1,0 +1,20 @@
+OpenMorph includes code adapted from the following projects.
+
+CHAMMI-75 (https://github.com/CaicedoLab/CHAMMI-75, commit b84a4ec)
+  MIT License, Copyright (c) 2025 CaicedoLab
+  - src/openmorph/models/vit.py         adapted from models/dinov1/vision_transformer.py
+  - src/openmorph/data/crop_sizes.py    copied from dataset/dataset.py (get_crop_size)
+  - src/openmorph/data/dataset.py       augmentations re-implemented after models/dinov1 and dataset/
+  - src/openmorph/eval/models.py        transform and forward copied from the repository's MorphEm class
+  - src/openmorph/ref_ws.py             imports and runs the repository's loader and trainer (not included here)
+  The benchmark scripts themselves are not included: src/openmorph/eval/step.py runs them from a clone of the
+  CHAMMI-75 repository.
+
+DINO (https://github.com/facebookresearch/dino)
+  Apache License 2.0, Copyright (c) Facebook, Inc. and its affiliates
+  - the ViT and DINO head in src/openmorph/models/vit.py (via CHAMMI-75), the DINO loss and schedules in
+    src/openmorph/train.py
+
+timm (https://github.com/huggingface/pytorch-image-models)
+  Apache License 2.0, Copyright Ross Wightman
+  - parts of the ViT blocks in src/openmorph/models/vit.py (via DINO)

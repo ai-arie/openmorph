@@ -1,0 +1,10 @@
+# D-068 (proposed 12-03): ViT-B on the small clean set, the early ViT-B vs ViT-S comparison. = b_clean (arch vit_base,
+# 7 x 256 = 1,792, LR 5e-5 x 1,792 / 256, 100 epochs, k = 4, bf16, seed 0) with plan s_small_clean (1,513,266 files,
+# = s_small_clean's data). Compare with s_small_clean (ViT-S, CHAMMI 37.14; its batch was 7 x 292 = 2,044).
+arch: vit_base
+plan: s_small_clean
+seed: 0
+batch_size_per_gpu: 256
+samples_per_decode: 4
+num_workers: 3
+resume: true

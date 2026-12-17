@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# data, never committed
+benchmarks/
+shards/
+guidance/
+ckpts/
+features/
+staging/
+logs/
+meta/
+manifests/*
+!manifests/licenses.csv

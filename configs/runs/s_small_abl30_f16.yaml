@@ -1,0 +1,12 @@
+# D-078 B: 30 % check of the last untested data-path difference (D-052 point 4): MorphEm resizes its float16 tensor,
+# we round the resized views to uint8. As s_small_abl30_base (plan s_small_clean, seed 0, 7 x 292, k = 4, bf16,
+# 100-epoch schedule, stopped at 22,200 of 74,000 it) but float_views: views resized in float32, passed as float16.
+# One factor vs base. Rule fixed before the run (D-078): f16 - base >= +3.0 CHAMMI-WTC at 30 % (base WTC 39.26) or
+# >= +2.0 CHAMMI (base 36.50) -> credible cause; noise ~0.5 CHAMMI.
+plan: s_small_clean
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+float_views: true
+max_steps: 22200
+resume: true

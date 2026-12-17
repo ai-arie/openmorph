@@ -1,0 +1,9 @@
+# s_small_clean (D-031 point 4, D-040): clean arm: small subset minus v2b overlap (D-034 copies dropped), duplicates kept.
+# Matched to s_leak in every setting except the key list (and the seed for s_small_clean_s1):
+# 7 GPUs x 292 = 2,044, bf16, k = 4 samples per decoded file, 3 loader workers, 100 epochs, recipe_morphem.yaml.
+plan: s_small_clean
+seed: 0
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+resume: true

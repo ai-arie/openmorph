@@ -1,0 +1,9 @@
+# s_clean (D-031, D-043; owner go 2026-11-16): full CHAMMI-75 training set - v2b overlap - duplicates (plan s_clean),
+# the model to release. MorphEm's recipe (recipe_morphem.yaml, 100 epochs = main_dino default, not overridden by
+# execute.sh); 7 GPUs x 512 = 3,584 = MorphEm's global batch, so the LR is MorphEm's (D-026); k = 4 as the arms.
+plan: s_clean
+seed: 0
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+resume: true

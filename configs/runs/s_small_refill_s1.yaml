@@ -1,0 +1,8 @@
+# s_small_refill_s1 (D-042): refill arm, second seed. Identical to s_small_refill except the seed.
+# 7 GPUs x 292 = 2,044, bf16, k = 4 samples per decoded file, 3 loader workers, 100 epochs, recipe_morphem.yaml.
+plan: s_small_refill
+seed: 1
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+resume: true

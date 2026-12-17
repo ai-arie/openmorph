@@ -1,0 +1,36 @@
+# Storage budget for the project folder on the shared parallel filesystem.
+# Read by tools/storage_guard.py. Edit the two TODO values on Day 0.
+
+[project]
+# Absolute path of the project folder on the shared filesystem (both nodes see it).
+root = "/path/to/openmorph"   # project folder (data, shards, checkpoints)
+
+[budget]
+bytes = 7.0e12          # 7 TB total for the whole project (decimal TB; stricter than TiB)
+inodes = 50_000         # self-imposed, raised from 20,000 on 2026-11-08 (owner); expected use ~2-3k. Python env lives OUTSIDE root.
+warn = 0.75             # log a warning above 75% of either budget
+stop = 0.90             # refuse new writes above 90% of either budget (raised from 0.85 on 2026-12-05, owner, D-069)
+min_free_fs_bytes = 2.0e11   # also refuse if the filesystem itself has < 200 GB free
+
+[usage]
+# How usage is measured:
+#   "walk"  - sum file sizes and count entries under root (cheap while files are few)
+#   "cmd"   - run quota_cmd, which must print two integers: "<bytes_used> <inodes_used>"
+method = "walk"
+quota_cmd = ""          # e.g. "bash scripts/quota_usage.sh" once you know the FS quota tool
+cache_seconds = 120     # reuse a measurement for this long
+
+# Hard caps per top-level folder under root (bytes). Writes into a folder above its cap are refused.
+[caps]
+"meta"             = 0.01e12  # the two metadata CSVs (3.6 GB)
+"shards/originals" = 5.3e12  # raised 5.0 -> 5.3 TB for s_full_leak (D-056, owner OK 2026-11-25)
+"shards/crops"     = 3.0e12
+"benchmarks"       = 0.6e12
+"guidance"         = 0.1e12   # 45 GB zip + Parquet tables
+"ckpts"            = 0.3e12
+"features"         = 0.65e12  # raised from 0.6e12 on 2026-12-09 (owner, D-074); raised from 0.4e12 on 2026-11-17 (owner, D-044); from 0.2e12 on 2026-11-11 (D-033)
+"staging"          = 0.2e12   # must stay near zero; only transient files
+"envs"             = 0.1e12   # pip/HF download caches only (few large files); the venv itself lives outside root
+"logs"             = 0.01e12
+"manifests"        = 0.01e12  # key lists and exclusion lists (~1 GB); cap added 2026-11-10 (D-030)
+"release"          = 0.25e12  # raised from 0.1e12 on 2026-12-12 (D-083: slim copy keeps HPAv23/all_features.pth, +153 GB of hard links); D-082 (2026-12-11): HF / GitHub release drafts + slim_features (hard links to features/; the walk counts their bytes again)

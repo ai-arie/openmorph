@@ -1,0 +1,29 @@
+# MorphEm's DINO bag-of-channels recipe (CHAMMI-75 repo b84a4ec: models/dinov1/main_dino.py defaults,
+# models/dinov1/execute.sh, dataset/dataset.py). Values that differ from MorphEm are marked "ours".
+arch: vit_small
+patch_size: 16
+drop_path_rate: 0.1
+out_dim: 65536
+norm_last_layer: true
+momentum_teacher: 0.996          # cosine to 1
+teacher_temp: 0.04               # warmup_teacher_temp_epochs = 0 -> constant
+weight_decay: 0.04               # cosine to weight_decay_end
+weight_decay_end: 0.4
+clip_grad: 3.0                   # per parameter (DINO utils.clip_gradients)
+freeze_last_layer: 1
+lr: 5.0e-5                       # execute.sh; scaled by global batch / 256
+min_lr: 1.0e-6
+warmup_epochs: 10
+epochs: 100                      # main_dino default; the paper does not state MorphEm's epochs (D-025)
+batch_size_per_gpu: 448          # ours: 8 x 448 = 3,584 = MorphEm's 2 nodes x 7 GPUs x 256 (same global batch and LR)
+global_crops_scale: [0.4, 1.0]
+local_crops_scale: [0.05, 0.4]
+local_crops_number: 8
+seed: 0
+# loader (ours)
+samples_per_decode: 1            # 1 = MorphEm (one sample per file per epoch)
+shuffle_buffer: 10000            # per worker
+num_workers: 3                   # per GPU
+sub_batches: 4                   # loader batches per step (keeps /dev/shm use small)
+prefetch_factor: 2
+log_every: 20

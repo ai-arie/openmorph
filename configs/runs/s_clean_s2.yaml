@@ -1,0 +1,12 @@
+# s_clean_s2 (D-049; owner go 2026-11-22): third seed of s_clean, everything else identical (plan s_clean, MorphEm's
+# recipe, 100 epochs, 7 x 512, k = 4, bf16). With s_clean and s_clean_s1: seed spread of the release model. Never
+# mixed into s_clean's checkpoints; s_clean (seed 0) stays the model to release.
+plan: s_clean
+seed: 2
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+resume: true
+# D-057 (owner go 2026-11-25): resumed from it 75,480 with a different data order (the old one collapsed twice from
+# this state, D-053/D-055). Model seed stays 2; only the data/augmentation RNG changes from this iteration on.
+data_seed: 1002

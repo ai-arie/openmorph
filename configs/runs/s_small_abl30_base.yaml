@@ -1,0 +1,8 @@
+# D-036: 30 % check, current recipe. Same as s_small_abl_base (D-033) but stopped at 30 % (22,200 of 74,000 it),
+# where s_leak's CHAMMI had already plateaued. Paired with s_small_abl30_mexact (MorphEm-exact data pipeline).
+plan: s_small_clean
+batch_size_per_gpu: 292
+samples_per_decode: 4
+num_workers: 3
+max_steps: 22200
+resume: true

@@ -1,0 +1,17 @@
+# D-064 (owner go 2026-12-02): warm-start diagnostic, never released (leak data, project rule 4 as amended by D-064).
+# = s_full_leak (plan s_full_leak = MorphEm's data, 7 x 512, k = 4, bf16, seed 0, 100-epoch schedule) joined at 70 %
+# (it 156,800 of 224,000) and run 10,000 it, starting from the released MorphEm weights (backbone + DINO head; ckpts/ref_morphem/model.safetensors)
+# loaded into student and teacher. Fresh AdamW moments -> 500-it linear LR ramp; DINO centre filled by 100 no-update
+# batches first. Teacher kept every 1,000 it (ckpt_itNNNNNN.pth) for CHAMMI. Reading rule: DECISIONS D-064.
+plan: s_full_leak
+seed: 0
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+init_from: ckpts/ref_morphem/model.safetensors
+ws_start_it: 156800
+ws_center_warmup_iters: 100
+ws_lr_ramp_iters: 500
+keep_every_iters: 1000
+max_steps: 166800
+resume: true

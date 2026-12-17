@@ -1,0 +1,11 @@
+# D-056 (owner go 2026-11-24): MorphEm's data exactly: the FULL training set as in the bucket (8,029,583 files, all
+# 74 studies), shared benchmark images and duplicates INCLUDED (plan s_full_leak, --leak). Otherwise = s_clean:
+# MorphEm's recipe, 100 epochs, 7 x 512 = 3,584 (MorphEm's global batch: 14 x 256), LR 5e-5 x 3,584 / 256, k = 4, bf16,
+# seed 0. Question: does our pipeline reproduce the released MorphEm (CHAMMI 48.76) given MorphEm's data?
+# Leak run: never released or uploaded (project rule 4, amended by D-056).
+plan: s_full_leak
+seed: 0
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+resume: true

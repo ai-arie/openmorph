@@ -1,0 +1,9 @@
+# s_clean_s1 (D-046; owner go 2026-11-18): second seed of s_clean, everything else identical (plan s_clean, MorphEm's
+# recipe, 100 epochs, 7 x 512, k = 4, bf16). Seed spread of the release model and of G-continue (b). Never mixed
+# into s_clean's checkpoints; s_clean (seed 0) stays the model to release.
+plan: s_clean
+seed: 1
+batch_size_per_gpu: 512
+samples_per_decode: 4
+num_workers: 3
+resume: true

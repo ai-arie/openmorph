@@ -1,0 +1,11 @@
+# D-067 (owner go 2026-12-03, waiver of G-continue (a)): ViT-B on the release data. = s_clean (plan s_clean: full set
+# - v2b overlap - duplicates, 7,312,999 files; MorphEm recipe, 100 epochs, k = 4, bf16, seed 0) with arch vit_base and
+# 256 per GPU (pilot_b, D-049: 65 GB peak; 512 does not fit). Global batch 7 x 256 = 1,792; LR 5e-5 scaled linearly
+# (3.5e-4 peak), as the paper's G.1.3 (DINO defaults except LR 5e-5; ViT-B used a smaller per-GPU batch than ViT-S).
+arch: vit_base
+plan: s_clean
+seed: 0
+batch_size_per_gpu: 256
+samples_per_decode: 4
+num_workers: 3
+resume: true
